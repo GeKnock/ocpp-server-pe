@@ -1,0 +1,22 @@
+{
+    default_sni 93.93.137.39
+    key_type rsa2048
+    servers :8443 {
+        protocols h1
+    }
+}
+
+https://93.93.137.39:8443 {
+    tls {
+        issuer acme {
+            profile shortlived
+        }
+    }
+    reverse_proxy 127.0.0.1:8081 {
+        header_up Host 127.0.0.1:8081
+    }
+}
+
+http://192.168.8.190:8443 {
+    reverse_proxy 127.0.0.1:8081
+}
